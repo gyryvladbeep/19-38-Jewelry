@@ -50,6 +50,8 @@ export interface Product {
   /** Supabase row id once DB-backed; absent for the static fallback data. */
   id?: string;
   slug: string;
+  /** Admin-controlled display order (ascending, lower shows first) — see /admin/products ("Порядок"). */
+  sortOrder: number;
   pieceNumber: string;
   price: number;
   /** Discounted price — shown struck-through-old + new only when "sale" is in `albums`. */
@@ -73,6 +75,7 @@ export const fallbackProducts: Product[] = fallbackProductsData as Product[];
 interface ProductRow {
   id: string;
   slug: string;
+  sort_order: number;
   piece_number: string;
   price: number;
   sale_price: number | null;
@@ -97,6 +100,7 @@ function rowToProduct(row: ProductRow): Product {
   return {
     id: row.id,
     slug: row.slug,
+    sortOrder: row.sort_order,
     pieceNumber: row.piece_number,
     price: row.price,
     salePrice: row.sale_price ?? null,
@@ -130,12 +134,15 @@ function rowToProduct(row: ProductRow): Product {
  */
 export async function fetchProducts(): Promise<Product[]> {
   const supabase = getSupabaseAdmin();
-  if (!supabase) return fallbackProducts;
+  if (!supabase) {
+    return [...fallbackProducts].sort((a, b) => a.sortOrder - b.sortOrder);
+  }
 
   try {
     const { data, error } = await supabase
       .from("products")
       .select("*")
+      .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
 
     if (error || !data || data.length === 0) return fallbackProducts;

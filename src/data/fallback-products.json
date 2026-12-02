@@ -1,6 +1,7 @@
 [
   {
     "slug": "signature-ring-19",
+    "sortOrder": 0,
     "pieceNumber": "019",
     "price": 6800,
     "salePrice": null,
@@ -41,6 +42,7 @@
   },
   {
     "slug": "pearl-drop-necklace",
+    "sortOrder": 1,
     "pieceNumber": "007",
     "price": 9200,
     "salePrice": null,
@@ -89,6 +91,7 @@
   },
   {
     "slug": "stone-hoop-earrings",
+    "sortOrder": 2,
     "pieceNumber": "032",
     "price": 5400,
     "salePrice": null,
@@ -118,6 +121,7 @@
   },
   {
     "slug": "midnight-bar-bracelet",
+    "sortOrder": 3,
     "pieceNumber": "014",
     "price": 7100,
     "salePrice": 5500,
@@ -150,6 +154,7 @@
   },
   {
     "slug": "pearl-stud-earrings",
+    "sortOrder": 4,
     "pieceNumber": "041",
     "price": 3600,
     "salePrice": null,
@@ -183,6 +188,7 @@
   },
   {
     "slug": "sign-pendant-necklace",
+    "sortOrder": 5,
     "pieceNumber": "003",
     "price": 8300,
     "salePrice": null,
@@ -216,6 +222,7 @@
   },
   {
     "slug": "twin-stone-ring",
+    "sortOrder": 6,
     "pieceNumber": "026",
     "price": 6200,
     "salePrice": 4900,
@@ -247,6 +254,7 @@
   },
   {
     "slug": "pearl-chain-bracelet",
+    "sortOrder": 7,
     "pieceNumber": "058",
     "price": 4900,
     "salePrice": null,

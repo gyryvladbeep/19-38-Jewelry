@@ -45,6 +45,7 @@ const rows = products
   .filter((p) => !existingSlugs.has(p.slug))
   .map((p) => ({
     slug: p.slug,
+    sort_order: p.sortOrder ?? 0,
     piece_number: p.pieceNumber,
     price: p.price,
     sale_price: p.salePrice ?? null,
