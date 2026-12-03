@@ -123,21 +123,7 @@ export async function saveProduct(
       return { ok: true, data: { id } };
     }
 
-    // New products appear first in the catalog — see /admin/products
-    // ("Порядок"), where sort_order ascending decides display order.
-    const { data: minRow } = await supabase
-      .from("products")
-      .select("sort_order")
-      .order("sort_order", { ascending: true })
-      .limit(1)
-      .maybeSingle();
-    const sortOrder = minRow ? (minRow as { sort_order: number }).sort_order - 1 : 0;
-
-    const { data, error } = await supabase
-      .from("products")
-      .insert({ ...row, sort_order: sortOrder })
-      .select("id")
-      .single();
+    const { data, error } = await supabase.from("products").insert(row).select("id").single();
     if (error) return { ok: false, error: dbErrorMessage("сохранить товар", error.message) };
     revalidatePath("/admin/products");
     return { ok: true, data: { id: data.id as string } };
@@ -148,44 +134,6 @@ export async function saveProduct(
         err instanceof Error
           ? `Не удалось сохранить товар: ${err.message}`
           : "Не удалось сохранить товар. Проверьте подключение к Supabase.",
-    };
-  }
-}
-
-/** Updates only a product's display order — the "Порядок" field on /admin/products. */
-export async function updateProductOrder(
-  _prevState: ActionResult<null> | null,
-  formData: FormData
-): Promise<ActionResult<null>> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    return {
-      ok: false,
-      error:
-        "Supabase не настроен. Добавьте SUPABASE_URL и SUPABASE_SERVICE_ROLE_KEY в переменные окружения (см. README.md).",
-    };
-  }
-
-  const id = String(formData.get("id") || "").trim();
-  if (!id) return { ok: false, error: "Не указан идентификатор товара." };
-  const sortOrder = Math.trunc(Number(formData.get("sortOrder") || 0));
-
-  try {
-    const { error } = await supabase
-      .from("products")
-      .update({ sort_order: sortOrder })
-      .eq("id", id);
-    if (error) return { ok: false, error: dbErrorMessage("изменить порядок товара", error.message) };
-    revalidatePath("/admin/products");
-    revalidatePath("/[locale]", "layout");
-    return { ok: true, data: null };
-  } catch (err) {
-    return {
-      ok: false,
-      error: dbErrorMessage(
-        "изменить порядок товара",
-        err instanceof Error ? err.message : String(err)
-      ),
     };
   }
 }
