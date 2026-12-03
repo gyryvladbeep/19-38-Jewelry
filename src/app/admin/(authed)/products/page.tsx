@@ -2,6 +2,7 @@ import Link from "next/link";
 import { fetchProducts } from "@/data/products";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import DeleteProductButton from "./DeleteProductButton";
+import ProductOrderForm from "./ProductOrderForm";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,13 @@ export default async function AdminProductsPage() {
           Supabase не настроен — ниже показаны встроенные демо-товары (только для
           просмотра). Чтобы редактировать и сохранять товары, настройте Supabase —
           см. README.md.
+        </p>
+      )}
+
+      {configured && (
+        <p className="mt-4 text-sm text-muted">
+          «Порядок» определяет, в каком порядке товары показываются в каталоге,
+          альбомах и на главной — чем меньше число, тем выше товар в списке.
         </p>
       )}
 
@@ -58,7 +66,10 @@ export default async function AdminProductsPage() {
               </div>
             </Link>
             {configured && product.id && (
-              <DeleteProductButton id={product.id} name={product.ru.name} />
+              <>
+                <ProductOrderForm id={product.id} sortOrder={product.sortOrder} />
+                <DeleteProductButton id={product.id} name={product.ru.name} />
+              </>
             )}
           </div>
         ))}

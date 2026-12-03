@@ -45,6 +45,10 @@ create table if not exists products (
   availability text not null default 'in_stock',
   personalization text[] not null default '{}',
   bestseller boolean not null default false,
+  -- Admin-controlled display order (ascending — lower shows first) used
+  -- everywhere the catalog is listed: /catalog, albums, the homepage
+  -- showcase and /admin/products. See /admin/products ("Порядок").
+  sort_order integer not null default 0,
   -- Display badges (ONE OF ONE / LIMITED EDITION / BESTSELLER / NEW / SALE)
   -- — admin multi-select, independent of `albums`. See src/data/badgeTypes.ts.
   badges text[] not null default '{}',
@@ -98,6 +102,17 @@ create table if not exists products (
 -- alter table products rename column size to size_ru;
 -- alter table products add column if not exists materials_en text not null default '';
 -- alter table products add column if not exists size_en text not null default '';
+
+-- Migrating an existing database from before per-product manual ordering
+-- (pre-sort_order)? Run this block once instead of the create-table above
+-- (it's a no-op on a fresh project): adds the new `sort_order` column and
+-- backfills it so every existing product keeps showing in the same order
+-- as before (newest first) until you start reordering from /admin/products.
+-- alter table products add column if not exists sort_order integer not null default 0;
+-- with ranked as (
+--   select id, row_number() over (order by created_at desc) - 1 as rn from products
+-- )
+-- update products set sort_order = ranked.rn from ranked where products.id = ranked.id;
 
 -- Editable site text (About, FAQ, Home, Shipping, Returns, Privacy,
 -- Contact copy). One row per field per locale; see src/lib/content.ts
