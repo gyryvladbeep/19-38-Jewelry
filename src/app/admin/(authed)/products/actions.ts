@@ -133,12 +133,25 @@ export async function saveProduct(
       .maybeSingle();
     const sortOrder = minRow ? (minRow as { sort_order: number }).sort_order - 1 : 0;
 
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from("products")
       .insert({ ...row, sort_order: sortOrder })
       .select("id")
       .single();
-    if (error) return { ok: false, error: dbErrorMessage("сохранить товар", error.message) };
+
+    if (error?.code === "42703") {
+      // sort_order column doesn't exist yet (the one-time migration in
+      // supabase/schema.sql hasn't been run) — still let the admin create
+      // the product, just without a position to set.
+      ({ data, error } = await supabase.from("products").insert(row).select("id").single());
+    }
+
+    if (error || !data) {
+      return {
+        ok: false,
+        error: dbErrorMessage("сохранить товар", error?.message ?? "неизвестная ошибка"),
+      };
+    }
     revalidatePath("/admin/products");
     return { ok: true, data: { id: data.id as string } };
   } catch (err) {

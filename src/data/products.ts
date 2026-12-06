@@ -100,7 +100,11 @@ function rowToProduct(row: ProductRow): Product {
   return {
     id: row.id,
     slug: row.slug,
-    sortOrder: row.sort_order,
+    // Defensive default: if the `sort_order` column hasn't been added yet
+    // (the one-time migration in supabase/schema.sql hasn't been run),
+    // `row.sort_order` is simply absent from the row rather than present
+    // as 0 — don't let that become NaN.
+    sortOrder: row.sort_order ?? 0,
     pieceNumber: row.piece_number,
     price: row.price,
     salePrice: row.sale_price ?? null,
@@ -139,11 +143,22 @@ export async function fetchProducts(): Promise<Product[]> {
   }
 
   try {
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from("products")
       .select("*")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
+
+    if (error) {
+      // The `sort_order` column may not exist yet (the one-time migration
+      // in supabase/schema.sql hasn't been run against this database) —
+      // fall back to the previous ordering instead of showing the built-in
+      // demo catalog in place of the admin's real products and photos.
+      ({ data, error } = await supabase
+        .from("products")
+        .select("*")
+        .order("created_at", { ascending: false }));
+    }
 
     if (error || !data || data.length === 0) return fallbackProducts;
     return (data as ProductRow[]).map(rowToProduct);
