@@ -6,9 +6,11 @@ import { Link } from "@/i18n/navigation";
 import { getPromoDiscount } from "@/data/promocodes";
 import { CERTIFICATE_SLUG } from "@/data/certificate";
 import { formatPrice } from "@/lib/format";
+import { buildOrderMessage, type OrderMessageLine } from "@/lib/orderMessage";
 import { useStore } from "@/lib/store";
 import ProductImagePlaceholder from "@/components/ProductImagePlaceholder";
 import { Button } from "@/components/ui/Button";
+import OrderMessagePanel from "@/components/OrderMessagePanel";
 import { CloseIcon } from "@/components/icons";
 
 export default function CartClient() {
@@ -49,6 +51,32 @@ export default function CartClient() {
   const discountRate = promoCode ? getPromoDiscount(promoCode) : 0;
   const discount = Math.round(subtotal * discountRate);
   const total = subtotal - discount;
+
+  const orderMessage = useMemo(() => {
+    const messageLines: OrderMessageLine[] = lines.map(({ line, product }) => ({
+      name: product[locale].name,
+      quantity: line.quantity,
+      lineTotal: product.price * line.quantity,
+    }));
+    if (certificateLine) {
+      messageLines.push({
+        name: tCert("cartLineName"),
+        quantity: certificateLine.quantity,
+        lineTotal: certificateTotal,
+      });
+    }
+    return buildOrderMessage({
+      locale,
+      header: t("messageHeader"),
+      lines: messageLines,
+      discount: discount > 0 && promoCode ? { label: promoCode, amount: discount } : undefined,
+      totalLabel: tc("total"),
+      total,
+      nameFieldLabel: t("messageNameField"),
+      phoneFieldLabel: t("messagePhoneField"),
+      addressFieldLabel: t("messageAddressField"),
+    });
+  }, [lines, certificateLine, certificateTotal, discount, promoCode, total, locale, t, tc, tCert]);
 
   function applyPromo() {
     const rate = getPromoDiscount(promoInput);
@@ -239,9 +267,7 @@ export default function CartClient() {
 
           <p className="mt-6 text-xs leading-relaxed text-muted">{t("orderNote")}</p>
 
-          <Button href="/order" className="mt-6 w-full">
-            {t("proceedToOrder")}
-          </Button>
+          <OrderMessagePanel message={orderMessage} />
         </div>
       </div>
     </div>

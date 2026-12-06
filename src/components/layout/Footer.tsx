@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Logo from "@/components/layout/Logo";
 import { InstagramIcon, TelegramIcon } from "@/components/icons";
+import { INSTAGRAM_PROFILE_URL, TELEGRAM_DM_URL } from "@/data/social";
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -87,7 +88,7 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <span className="font-bold uppercase tracking-[0.2em]">{t("followUs")}</span>
             <a
-              href="https://www.instagram.com/19.38_jewelry?hvrq=MW1jaDI1dnAxcnh2Yw%3D%3D&utm_source=qr"
+              href={INSTAGRAM_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -95,13 +96,17 @@ export default function Footer() {
             >
               <InstagramIcon className="h-4 w-4" />
             </a>
-            <a
-              href="#"
-              aria-label="Telegram"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-on-dark hover:text-on-dark"
-            >
-              <TelegramIcon className="h-4 w-4" />
-            </a>
+            {TELEGRAM_DM_URL && (
+              <a
+                href={TELEGRAM_DM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-on-dark hover:text-on-dark"
+              >
+                <TelegramIcon className="h-4 w-4" />
+              </a>
+            )}
           </div>
           <p>
             &copy; {year} 19:38 Jewelry. {t("rights")}

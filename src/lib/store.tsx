@@ -23,8 +23,8 @@ export interface CartLine {
    * Set only for the gift-certificate line (slug === CERTIFICATE_SLUG, see
    * src/data/certificate.ts) — the amount the buyer typed in on
    * /certificate, in ֏. Every other line's price comes from the matching
-   * catalog product instead; CartClient/OrderClient check this field to
-   * tell the two kinds of line apart.
+   * catalog product instead; CartClient checks this field to tell the
+   * two kinds of line apart.
    */
   certificateAmount?: number;
 }

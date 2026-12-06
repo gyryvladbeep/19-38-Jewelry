@@ -105,34 +105,24 @@
   },
   "cart": {
     "title": "Cart",
-    "empty": "Your cart is empty for now.",
+    "empty": "Your cart is empty.",
     "goToCatalog": "Go to catalog",
-    "orderNote": "Online payment isn’t available on the site yet: after you submit your request, we’ll contact you to confirm production, shipping, and payment details.",
+    "orderNote": "Online payment isn't available on the site yet: copy the message below and send it to us on social media — we'll get in touch to confirm the order, production, shipping and payment.",
     "itemRemoved": "Item removed from cart",
-    "proceedToOrder": "Submit request"
+    "messageTitle": "Order message",
+    "messageHint": "Copy the text and send it to us on social media, filling in your own contact details at the end of the message.",
+    "messageHeader": "Order — 19:38 Jewelry",
+    "messageNameField": "Name",
+    "messagePhoneField": "Phone",
+    "messageAddressField": "Delivery address",
+    "copy": "Copy message",
+    "copied": "Copied!",
+    "sendVia": "Place your order via"
   },
   "wishlist": {
     "title": "Wishlist",
     "empty": "You haven’t added any pieces to your wishlist yet.",
     "moveAllToCart": "Add all to cart"
-  },
-  "order": {
-    "title": "Submit your request",
-    "subtitle": "Leave your contact details — we’ll reach out to confirm your order and discuss production, shipping, and payment.",
-    "name": "Name",
-    "contact": "Phone or e-mail",
-    "contactMethod": "Preferred contact method",
-    "whatsapp": "WhatsApp",
-    "telegram": "Telegram",
-    "phone": "Phone call",
-    "email": "E-mail",
-    "comment": "Order notes",
-    "commentPlaceholder": "Engraving, size, color preferences, etc.",
-    "submit": "Send request",
-    "successTitle": "Request received",
-    "successBody": "Thank you! We’ll contact you shortly to confirm the details of your order.",
-    "orderSummary": "Your order",
-    "promoApplied": "Promo code applied"
   },
   "about": {
     "title": "About 19:38 JEWELRY",
@@ -189,25 +179,20 @@
   },
   "contact": {
     "title": "Contact",
-    "description": "Have a question about a piece, an order, or a collaboration? Write to us — we’ll get back to you as soon as we can.",
+    "description": "Have a question about a piece, an order, or working together? Message us on social media — we'll reply as soon as we can.",
     "emailLabel": "E-mail",
-    "socialLabel": "Follow us",
-    "formName": "Name",
-    "formEmail": "E-mail",
-    "formMessage": "Message",
-    "formSubmit": "Send message",
-    "formSuccess": "Message sent. Thank you!"
+    "socialLabel": "Find us"
   },
   "privacy": {
     "title": "Privacy Policy",
-    "updated": "Updated: September 2026",
-    "intro": "This section describes how 19:38 Jewelry collects and uses customers’ personal data. Replace this text with a legally reviewed policy before the public launch.",
-    "section1Title": "What data we collect",
-    "section1Body": "Name, contact details (phone, e-mail, messenger), shipping address, and the content of your order request.",
-    "section2Title": "How we use your data",
-    "section2Body": "Data is used solely to process your order, communicate with you, and improve our service. We do not share data with third parties except where required to deliver your order.",
-    "section3Title": "Data retention",
-    "section3Body": "Data is kept for as long as necessary to fulfill your order and meet legal requirements."
+    "updated": "Updated: December 2026",
+    "intro": "19:38 Jewelry does not collect or store customers' personal data through this site. Orders are placed directly: you copy a ready-made message from the cart and send it to us yourself on social media — the site never transmits or stores that data.",
+    "section1Title": "What we don't collect",
+    "section1Body": "The site has no order or contact form that submits data to a server: it doesn't store names, phone numbers, addresses, or e-mails. Placing an order and talking to us both happen directly on social media.",
+    "section2Title": "What's stored in your browser",
+    "section2Body": "Your cart and wishlist contents are kept only locally, in your own browser, so items aren't lost on refresh. We have no access to this data and it's never sent anywhere.",
+    "section3Title": "Messages on social media",
+    "section3Body": "If you message us on Instagram, Telegram, or another social platform, that conversation and any details you share there (name, phone, address, etc.) are handled under that service's own privacy policy, not 19:38 Jewelry's."
   },
   "returns": {
     "title": "Returns",

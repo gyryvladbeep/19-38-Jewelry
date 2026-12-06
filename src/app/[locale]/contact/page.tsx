@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import ContactForm from "@/components/ContactForm";
 import { InstagramIcon, TelegramIcon } from "@/components/icons";
+import { INSTAGRAM_PROFILE_URL, SHOP_EMAIL, TELEGRAM_DM_URL } from "@/data/social";
 
 // The description line is editable from /admin -> Content; re-checked
 // every minute so edits appear without a redeploy. See src/lib/content.ts.
@@ -34,23 +34,33 @@ export default async function ContactPage({
       <div className="mt-6 flex flex-col gap-2 text-sm text-ink">
         <p>
           {t("emailLabel")}:{" "}
-          <a href="mailto:1938jewshop@gmail.com" className="underline underline-offset-4">
-            1938jewshop@gmail.com
+          <a href={`mailto:${SHOP_EMAIL}`} className="underline underline-offset-4">
+            {SHOP_EMAIL}
           </a>
         </p>
         <div className="flex items-center gap-4">
           <span className="text-muted">{t("socialLabel")}:</span>
-          <a href="#" aria-label="Instagram" className="hover:text-burgundy">
+          <a
+            href={INSTAGRAM_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="hover:text-burgundy"
+          >
             <InstagramIcon className="h-4 w-4" />
           </a>
-          <a href="#" aria-label="Telegram" className="hover:text-burgundy">
-            <TelegramIcon className="h-4 w-4" />
-          </a>
+          {TELEGRAM_DM_URL && (
+            <a
+              href={TELEGRAM_DM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram"
+              className="hover:text-burgundy"
+            >
+              <TelegramIcon className="h-4 w-4" />
+            </a>
+          )}
         </div>
-      </div>
-
-      <div className="mt-10 border-t border-line pt-10">
-        <ContactForm />
       </div>
     </div>
   );
