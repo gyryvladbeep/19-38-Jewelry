@@ -82,7 +82,7 @@ export async function saveProduct(
 
     const images = [...existingImages, ...uploaded];
 
-    const slug = String(formData.get("slug") || "").trim();
+    const slug = String(formData.get("slug") || "").trim().toLowerCase();
     if (!slug) {
       return { ok: false, error: "Укажите slug — короткий идентификатор для адреса страницы товара." };
     }
@@ -188,6 +188,16 @@ export async function updateProductOrder(
       .from("products")
       .update({ sort_order: sortOrder })
       .eq("id", id);
+    if (error?.code === "42703") {
+      // The one-time Supabase migration in supabase/schema.sql (the
+      // sort_order block) hasn't been run against this database yet —
+      // ordering genuinely can't be saved until it is.
+      return {
+        ok: false,
+        error:
+          "В базе Supabase ещё нет колонки sort_order — выполните одноразовую SQL-миграцию из supabase/schema.sql (раздел про sort_order) в SQL Editor вашего проекта Supabase, затем повторите попытку.",
+      };
+    }
     if (error) return { ok: false, error: dbErrorMessage("изменить порядок товара", error.message) };
     revalidatePath("/admin/products");
     revalidatePath("/[locale]", "layout");

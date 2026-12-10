@@ -67,6 +67,9 @@ export default function ProductForm({ product, albums }: { product?: Product; al
                 defaultValue={product?.slug}
                 placeholder="pearl-drop-necklace"
                 required
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
                 className={inputClass}
               />
             </div>
